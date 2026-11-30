@@ -10,9 +10,21 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+# 注册仓库内置中文字体，确保云端（Linux，无系统中文字体）也能正常渲染
+from pathlib import Path as _Path
+
+from matplotlib import font_manager as _font_manager
+
+_FONT_FILE = _Path(__file__).resolve().parent / "assets" / "fonts" / "NotoSansSC-Regular.otf"
+if _FONT_FILE.exists():
+    try:
+        _font_manager.fontManager.addfont(str(_FONT_FILE))
+    except Exception:
+        pass
+
 plt.rcParams["font.sans-serif"] = [
     "Microsoft YaHei", "SimHei",
-    "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans SC",
+    "Noto Sans SC", "Noto Sans CJK SC", "Noto Sans CJK JP",
     "WenQuanYi Zen Hei", "Arial Unicode MS", "DejaVu Sans",
 ]
 plt.rcParams["axes.unicode_minus"] = False

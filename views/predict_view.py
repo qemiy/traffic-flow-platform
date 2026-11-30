@@ -19,9 +19,19 @@ plt.rcParams["font.sans-serif"] = [
 ]
 plt.rcParams["axes.unicode_minus"] = False
 
-# 云端（Linux）缺少中文系统字体时，手动注册 Noto CJK，避免图表中文显示为方块
-import matplotlib.font_manager as _fm  # noqa: E402
+# 注册仓库内置中文字体（云端 Linux 无系统中文字体时使用）
+from pathlib import Path as _Path
 
+import matplotlib.font_manager as _fm
+
+_repo_font = _Path(__file__).resolve().parents[1] / "assets" / "fonts" / "NotoSansSC-Regular.otf"
+if _repo_font.exists():
+    try:
+        _fm.fontManager.addfont(str(_repo_font))
+    except Exception:
+        pass
+
+# 系统字体兜底：若云端已安装 Noto CJK / 文泉驿，也一并注册
 for _fp in (
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
     "/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf",
