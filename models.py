@@ -186,6 +186,8 @@ class ProbSparseAttention(nn.Module):
         self.out = nn.Linear(d_model, d_model)
         self.drop = nn.Dropout(dropout)
         self.scale = self.d_head**-0.5
+        # 导出 ONNX 时置 True：用等间隔采样替代随机采样，保证计算图确定可导出
+        self.export_mode = False
 
     def _split(self, x: torch.Tensor, b: int, l: int) -> torch.Tensor:
         return x.view(b, l, self.nhead, self.d_head).transpose(1, 2)  # (B, h, L, d)
@@ -201,8 +203,13 @@ class ProbSparseAttention(nn.Module):
         u_q = min(lq, u)  # 选中参与完整注意力的 query 数量
         u_k = min(lk, u)  # 用于近似统计的采样 key 数量
 
-        # 从 K 中随机采样 u_k 个 key（每个 query 共享同一批采样以节省内存）
-        sample_idx = torch.randint(0, lk, (u_k,), device=K.device)
+        # 从 K 中采样 u_k 个 key（每个 query 共享同一批采样以节省内存）
+        # 导出模式下改用等间隔采样，避免 torch.randint 无法转成 ONNX 算子
+        if self.export_mode:
+            step = max(1, lk // u_k)
+            sample_idx = (torch.arange(u_k, device=K.device) * step).clamp(max=lk - 1)
+        else:
+            sample_idx = torch.randint(0, lk, (u_k,), device=K.device)
         K_s = K[:, :, sample_idx, :]  # (B, h, u_k, d)
         QK_s = torch.matmul(Q, K_s.transpose(-2, -1)) * self.scale  # (B, h, lq, u_k)
         score = QK_s.max(dim=-1).values - QK_s.mean(dim=-1)         # M(q, K) 近似

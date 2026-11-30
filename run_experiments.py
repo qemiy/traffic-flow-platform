@@ -20,7 +20,7 @@ import torch
 
 from config import CONFIG, CKPT_DIR, FIG_DIR, OUT_DIR, SUPPORTED_MODELS
 from data_real import prepare_real_dataframe, MANIFEST_PATH
-from dataset import build_dataset, describe_dataset
+from dataset import augment_windows, build_dataset, describe_dataset
 from baselines import naive_predictions
 from evaluate import (
     MODEL_LABELS,
@@ -67,6 +67,14 @@ def parse_args():
     parser.add_argument("--epochs", type=int, default=None)
     parser.add_argument("--lr", type=float, default=None)
     parser.add_argument("--batch-size", type=int, default=None)
+    parser.add_argument("--optimizer", default=None, choices=("adamw", "adam", "sgd"),
+                        help="优化器（默认取 config 中的 adamw）")
+    parser.add_argument("--weight-decay", type=float, default=None,
+                        help="权重衰减")
+    parser.add_argument("--scheduler", default=None, choices=("plateau", "steplr", "none"),
+                        help="学习率调度器")
+    parser.add_argument("--ckpt-every", type=int, default=None,
+                        help="每 N 轮保存一次中间权重，0 表示不保存")
     parser.add_argument("--progress", default=None,
                         help="把实时进度写成 JSONL 文件（训练界面使用）")
     return parser.parse_args()
@@ -104,6 +112,14 @@ def main() -> None:
         cfg.lr = args.lr
     if args.batch_size:
         cfg.batch_size = args.batch_size
+    if args.optimizer:
+        cfg.optimizer = args.optimizer
+    if args.weight_decay is not None:
+        cfg.weight_decay = args.weight_decay
+    if args.scheduler:
+        cfg.scheduler = args.scheduler
+    if args.ckpt_every is not None:
+        cfg.ckpt_every = args.ckpt_every
     set_seed(cfg.seed)
     set_progress(args.progress)
 
@@ -160,7 +176,21 @@ def main() -> None:
 
     # 3. 深度模型
     print("\n[3/4] 训练模型 ...")
-    train_loader = make_loader(data["splits"]["train"]["x"], data["splits"]["train"]["y"],
+
+    # 数据增强：读取数据页保存的配置，仅作用于训练集
+    aug_cfg = {}
+    aug_path = OUT_DIR / "augment_config.json"
+    if aug_path.exists():
+        aug_cfg = json.loads(aug_path.read_text(encoding="utf-8"))
+    aug_active = any(aug_cfg.get(k) for k in ("noise", "scale", "mask", "channel_drop"))
+    tr_x = data["splits"]["train"]["x"]
+    if aug_active:
+        tr_x = augment_windows(tr_x, aug_cfg, seed=cfg.seed)
+        print(f"  数据增强    : {aug_cfg}")
+    else:
+        print("  数据增强    : 未启用")
+
+    train_loader = make_loader(tr_x, data["splits"]["train"]["y"],
                                cfg.batch_size, shuffle=True)
     val_loader = make_loader(data["splits"]["val"]["x"], data["splits"]["val"]["y"],
                              cfg.batch_size, shuffle=False)
@@ -177,6 +207,7 @@ def main() -> None:
         model, history = train_model(
             model, train_loader, val_loader, cfg, device,
             on_epoch=lambda info, _n=name: emit(event="epoch", model=_n, **info),
+            ckpt_path=(CKPT_DIR / f"{name}_latest.pt") if cfg.ckpt_every else None,
         )
         histories[name] = history
         torch.save(model.state_dict(), CKPT_DIR / f"{name}.pt")

@@ -6,7 +6,7 @@ import json
 import pandas as pd
 import streamlit as st
 
-from config import CONFIG
+from config import CONFIG, OUT_DIR
 from dataset import build_dataset
 from views import common as c
 
@@ -206,6 +206,61 @@ def render() -> None:
             f" 训练页会在点「开始训练」时重新按当前比例切分。",
             icon=":material/check_circle:",
         )
+
+    # ---- 数据增强设置 ----
+    st.divider()
+    with st.container(border=True):
+        st.markdown("#### :material/palette: 数据增强设置")
+        st.caption("数据增强可提升模型泛化能力，仅应用于训练集")
+
+        g1, g2, g3, g4 = st.columns([3, 3, 3, 4])
+        with g1:
+            aug_noise = st.checkbox("加性噪声", value=True, key="aug_noise")
+        with g2:
+            aug_scale = st.checkbox("幅值缩放", value=True, key="aug_scale")
+        with g3:
+            aug_mask = st.checkbox("随机掩码", value=False, key="aug_mask")
+        with g4:
+            aug_drop = st.checkbox("随机通道丢弃", value=False, key="aug_drop")
+
+        s1, s2 = st.columns([3, 5])
+        with s1:
+            noise_std = st.slider("噪声强度（σ）", 0.0, 0.2, 0.02, 0.005,
+                                  disabled=not aug_noise)
+        with s2:
+            mask_ratio = st.slider("掩码比例", 0.0, 0.1, 0.02, 0.005,
+                                   disabled=not aug_mask)
+
+        if st.button("应用增强配置", type="primary", icon=":material/check_circle:"):
+            aug_cfg = {
+                "noise": bool(aug_noise),
+                "noise_std": float(noise_std),
+                "scale": bool(aug_scale),
+                "mask": bool(aug_mask),
+                "mask_ratio": float(mask_ratio),
+                "channel_drop": bool(aug_drop),
+            }
+            (OUT_DIR / "augment_config.json").write_text(
+                json.dumps(aug_cfg, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            st.session_state["augment_applied"] = aug_cfg
+            st.success("增强配置已保存，下次在「训练」页启动训练时生效。",
+                       icon=":material/check_circle:")
+
+        applied = st.session_state.get("augment_applied")
+        if applied is None:
+            p = OUT_DIR / "augment_config.json"
+            if p.exists():
+                applied = json.loads(p.read_text(encoding="utf-8"))
+        if applied:
+            on = [n for n, k in (("加性噪声", "noise"), ("幅值缩放", "scale"),
+                                 ("随机掩码", "mask"), ("随机通道丢弃", "channel_drop"))
+                  if applied.get(k)]
+            st.caption(
+                f"当前生效：{'、'.join(on) if on else '无'}"
+                f"　·　噪声 σ={applied.get('noise_std')}"
+                f"　·　掩码比例={applied.get('mask_ratio')}"
+            )
 
 
 render()

@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATASET = "PEMS04"
 PROGRESS_PATH = OUT_DIR / "logs" / "train_progress.jsonl"
 TRAIN_LOG = OUT_DIR / "logs" / "run_real.log"
+EXPORT_DIR = OUT_DIR / "exports"
 
 MODEL_LABELS = {
     "lstm": "LSTM",
@@ -105,6 +106,62 @@ def get_predictions(model_name: str, ckpt_mtime: float, version: float, token: i
 
 def ckpt_for(model_name: str) -> Path:
     return CKPT_DIR / f"{model_name}.pt"
+
+
+def export_onnx(model_name: str, n_features: int, n_targets: int) -> Path:
+    """把真实训练权重导出为 ONNX，返回文件路径。同名文件自动覆盖。"""
+    import torch
+
+    from models import build_model
+
+    ckpt = ckpt_for(model_name)
+    if not ckpt.exists():
+        raise FileNotFoundError(f"缺少权重文件 {ckpt}，请先训练该模型。")
+
+    model = build_model(model_name, n_features, n_targets, CONFIG)
+    model.load_state_dict(torch.load(ckpt, map_location="cpu", weights_only=True))
+    model.eval()
+
+    # Informer 的稀疏注意力含随机采样，导出时切到确定性采样
+    for mod in model.modules():
+        if hasattr(mod, "export_mode"):
+            mod.export_mode = True
+
+    EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    path = EXPORT_DIR / f"{model_name}.onnx"
+    dummy = torch.zeros(1, CONFIG.seq_len, n_features)
+
+    # 关闭多头注意力的融合路径，否则 Transformer 的 _transformer_encoder_layer_fwd 无法导出到 ONNX
+    prev_fastpath = None
+    try:
+        prev_fastpath = torch.backends.mha.get_fastpath_enabled()
+        torch.backends.mha.set_fastpath_enabled(False)
+    except Exception:
+        prev_fastpath = None
+
+    try:
+        with torch.no_grad():
+            torch.onnx.export(
+                model,
+                dummy,
+                str(path),
+                input_names=["history"],
+                output_names=["forecast"],
+                dynamic_axes={"history": {0: "batch"}, "forecast": {0: "batch"}},
+                opset_version=17,
+                dynamo=False,
+            )
+    finally:
+        if prev_fastpath is not None:
+            torch.backends.mha.set_fastpath_enabled(prev_fastpath)
+    return path
+
+
+def list_exports() -> list[Path]:
+    """列出已导出的模型文件，按修改时间倒序。"""
+    if not EXPORT_DIR.exists():
+        return []
+    return sorted(EXPORT_DIR.glob("*.onnx"), key=lambda p: p.stat().st_mtime, reverse=True)
 
 
 def read_progress() -> list[dict]:

@@ -1,0 +1,8 @@
+{
+  "noise": true,
+  "noise_std": 0.02,
+  "scale": true,
+  "mask": false,
+  "mask_ratio": 0.02,
+  "channel_drop": false
+}

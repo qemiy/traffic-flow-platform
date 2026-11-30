@@ -5,3 +5,11 @@ gatherUsageStats = false
 headless = true
 address = "0.0.0.0"
 port = 8501
+
+[theme]
+base = "dark"
+primaryColor = "#22d3a7"
+backgroundColor = "#0a0f1c"
+secondaryBackgroundColor = "#121b2e"
+textColor = "#e6eef8"
+font = "sans serif"

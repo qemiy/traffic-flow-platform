@@ -42,6 +42,9 @@ class Config:
     weight_decay: float = 1e-5
     patience: int = 6
     seed: int = 42
+    optimizer: str = "adamw"      # adamw / adam / sgd
+    scheduler: str = "plateau"    # plateau / steplr / none
+    ckpt_every: int = 5           # 每 N 轮保存一次中间权重，0 表示不保存
 
     # 数据切分（按时间顺序）
     train_ratio: float = 0.7

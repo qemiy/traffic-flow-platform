@@ -109,6 +109,34 @@ def build_dataset(
     }
 
 
+def augment_windows(x: np.ndarray, aug: dict, seed: int = 42) -> np.ndarray:
+    """对训练集滑窗做数据增强（只应在训练集上调用）。
+
+    aug 支持：
+      noise  + noise_std   加性高斯噪声
+      scale   ±10% 随机幅值缩放
+      mask    + mask_ratio 随机置零
+    """
+    if not aug:
+        return x
+    rng = np.random.default_rng(seed)
+    out = x.copy()
+    if aug.get("noise"):
+        out += rng.normal(0.0, float(aug.get("noise_std", 0.02)), out.shape).astype(np.float32)
+    if aug.get("scale"):
+        factors = rng.uniform(0.9, 1.1, size=(len(out), 1, 1)).astype(np.float32)
+        out *= factors
+    if aug.get("mask"):
+        mask = rng.random(out.shape) < float(aug.get("mask_ratio", 0.02))
+        out[mask] = 0.0
+    if aug.get("channel_drop"):
+        n_feat = out.shape[2]
+        n_drop = max(1, int(n_feat * 0.05))
+        drop_cols = rng.choice(n_feat, n_drop, replace=False)
+        out[:, :, drop_cols] = 0.0
+    return out.astype(np.float32)
+
+
 def describe_dataset(data: dict, cfg: Config) -> dict:
     s = data["splits"]
     return {

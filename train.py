@@ -44,6 +44,32 @@ def _eval_mae(model: nn.Module, loader: DataLoader, device: torch.device) -> flo
     return total / max(count, 1)
 
 
+def _build_optimizer(model: nn.Module, cfg: Config) -> torch.optim.Optimizer:
+    """按配置构造优化器：adamw / adam / sgd。"""
+    name = (cfg.optimizer or "adamw").lower()
+    if name == "adam":
+        return torch.optim.Adam(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+    if name == "sgd":
+        return torch.optim.SGD(
+            model.parameters(), lr=cfg.lr, momentum=0.9, weight_decay=cfg.weight_decay
+        )
+    return torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+
+
+def _build_scheduler(optimizer: torch.optim.Optimizer, cfg: Config):
+    """按配置构造学习率调度器：plateau / steplr / none。"""
+    name = (cfg.scheduler or "plateau").lower()
+    if name == "steplr":
+        return torch.optim.lr_scheduler.StepLR(
+            optimizer, step_size=max(1, cfg.epochs // 3), gamma=0.5
+        )
+    if name == "none":
+        return None
+    return torch.optim.lr_scheduler.ReduceLROnPlateau(
+        optimizer, mode="min", factor=0.5, patience=2
+    )
+
+
 def train_model(
     model: nn.Module,
     train_loader: DataLoader,
@@ -51,15 +77,17 @@ def train_model(
     cfg: Config,
     device: torch.device,
     on_epoch=None,
+    ckpt_path=None,
 ) -> tuple[nn.Module, dict]:
     """训练 + 早停。指标监控用验证集 MAE（标准化空间），返回最佳权重。
 
     on_epoch: 可选回调，每轮结束收到 dict(epoch, train_loss, val_mae,
               best_val_mae, early_stop)，供训练界面做实时可视化。
+    ckpt_path: 可选中间权重路径，按 cfg.ckpt_every 的间隔存盘。
     """
     criterion = nn.MSELoss()
-    optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
-    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="min", factor=0.5, patience=2)
+    optimizer = _build_optimizer(model, cfg)
+    scheduler = _build_scheduler(optimizer, cfg)
 
     history = {"train_loss": [], "val_mae": []}
     best_mae = float("inf")
@@ -82,7 +110,11 @@ def train_model(
         val_mae = _eval_mae(model, val_loader, device)
         history["train_loss"].append(train_loss)
         history["val_mae"].append(val_mae)
-        scheduler.step(val_mae)
+        if scheduler is not None:
+            if isinstance(scheduler, torch.optim.lr_scheduler.ReduceLROnPlateau):
+                scheduler.step(val_mae)
+            else:
+                scheduler.step()
 
         improved = val_mae < best_mae - 1e-6
         if improved:
@@ -93,6 +125,9 @@ def train_model(
 
         print(f"  epoch {epoch:02d} | train_mse {train_loss:.5f} | val_mae {val_mae:.5f}"
               f" | best {best_mae:.5f}")
+        if ckpt_path and cfg.ckpt_every and epoch % cfg.ckpt_every == 0:
+            torch.save(model.state_dict(), ckpt_path)
+            print(f"  中间权重已保存（第 {epoch} 轮）: {ckpt_path}")
         if on_epoch is not None:
             on_epoch({
                 "epoch": epoch,
