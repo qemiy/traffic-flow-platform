@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import copy
 import random
+import time
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -78,12 +80,14 @@ def train_model(
     device: torch.device,
     on_epoch=None,
     ckpt_path=None,
+    resume_path=None,
 ) -> tuple[nn.Module, dict]:
     """训练 + 早停。指标监控用验证集 MAE（标准化空间），返回最佳权重。
 
     on_epoch: 可选回调，每轮结束收到 dict(epoch, train_loss, val_mae,
               best_val_mae, early_stop)，供训练界面做实时可视化。
     ckpt_path: 可选中间权重路径，按 cfg.ckpt_every 的间隔存盘。
+    resume_path: 可选断点文件；加载后从已完成轮次继续，cfg.epochs 视为追加轮数。
     """
     criterion = nn.MSELoss()
     optimizer = _build_optimizer(model, cfg)
@@ -91,10 +95,39 @@ def train_model(
 
     history = {"train_loss": [], "val_mae": []}
     best_mae = float("inf")
-    best_state = copy.deepcopy(model.state_dict())
     bad_epochs = 0
+    start_epoch = 1
 
-    for epoch in range(1, cfg.epochs + 1):
+    # 断点续训：恢复权重、优化器、调度器与训练进度
+    if resume_path:
+        rp = Path(resume_path)
+        if not rp.exists():
+            raise FileNotFoundError(f"断点文件不存在: {rp}")
+        ckpt = torch.load(rp, map_location=device, weights_only=False)
+        if isinstance(ckpt, dict) and "model" in ckpt:
+            model.load_state_dict(ckpt["model"])
+            if ckpt.get("optimizer"):
+                optimizer.load_state_dict(ckpt["optimizer"])
+            if ckpt.get("scheduler") and scheduler is not None:
+                try:
+                    scheduler.load_state_dict(ckpt["scheduler"])
+                except Exception:
+                    pass
+            start_epoch = int(ckpt.get("epoch", 0)) + 1
+            best_mae = float(ckpt.get("best_mae", float("inf")))
+            bad_epochs = int(ckpt.get("bad_epochs", 0))
+            history = ckpt.get("history", history)
+            print(f"  断点续训：已完成 {start_epoch - 1} 轮，"
+                  f"best_val_mae={best_mae:.5f}，追加 {cfg.epochs} 轮")
+        else:
+            # 兼容早期只存 state_dict 的断点
+            model.load_state_dict(ckpt)
+            print(f"  断点续训：已加载旧格式权重（仅模型参数），追加 {cfg.epochs} 轮")
+
+    best_state = copy.deepcopy(model.state_dict())
+    end_epoch = start_epoch + cfg.epochs
+
+    for epoch in range(start_epoch, end_epoch):
         model.train()
         running = 0.0
         for xb, yb in train_loader:
@@ -126,8 +159,18 @@ def train_model(
         print(f"  epoch {epoch:02d} | train_mse {train_loss:.5f} | val_mae {val_mae:.5f}"
               f" | best {best_mae:.5f}")
         if ckpt_path and cfg.ckpt_every and epoch % cfg.ckpt_every == 0:
-            torch.save(model.state_dict(), ckpt_path)
-            print(f"  中间权重已保存（第 {epoch} 轮）: {ckpt_path}")
+            # 保存完整训练状态，供后续断点续训
+            torch.save({
+                "model": model.state_dict(),
+                "optimizer": optimizer.state_dict(),
+                "scheduler": scheduler.state_dict() if scheduler is not None else None,
+                "epoch": epoch,
+                "best_mae": best_mae,
+                "bad_epochs": bad_epochs,
+                "history": history,
+                "saved_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+            }, ckpt_path)
+            print(f"  断点已保存（第 {epoch} 轮）: {ckpt_path}")
         if on_epoch is not None:
             on_epoch({
                 "epoch": epoch,

@@ -75,6 +75,8 @@ def parse_args():
                         help="学习率调度器")
     parser.add_argument("--ckpt-every", type=int, default=None,
                         help="每 N 轮保存一次中间权重，0 表示不保存")
+    parser.add_argument("--resume", default=None,
+                        help="断点续训：'auto' 按模型名加载 <model>_latest.pt，或指定断点文件路径")
     parser.add_argument("--progress", default=None,
                         help="把实时进度写成 JSONL 文件（训练界面使用）")
     return parser.parse_args()
@@ -204,10 +206,18 @@ def main() -> None:
         params[name] = count_parameters(model)
         print(f"  参数量: {params[name]:,}")
         emit(event="model_params", model=name, params=params[name])
+        resume_path = None
+        if args.resume:
+            if args.resume == "auto":
+                cand = CKPT_DIR / f"{name}_latest.pt"
+                resume_path = cand if cand.exists() else None
+            else:
+                resume_path = Path(args.resume) if Path(args.resume).exists() else None
         model, history = train_model(
             model, train_loader, val_loader, cfg, device,
             on_epoch=lambda info, _n=name: emit(event="epoch", model=_n, **info),
             ckpt_path=(CKPT_DIR / f"{name}_latest.pt") if cfg.ckpt_every else None,
+            resume_path=resume_path,
         )
         histories[name] = history
         torch.save(model.state_dict(), CKPT_DIR / f"{name}.pt")

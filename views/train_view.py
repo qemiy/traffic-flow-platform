@@ -202,6 +202,7 @@ def _start_training(
     weight_decay: float = 1e-5,
     scheduler: str = "plateau",
     ckpt_every: int = 5,
+    resume: str | None = None,
 ) -> None:
     c.TRAIN_LOG.parent.mkdir(parents=True, exist_ok=True)
     c.PROGRESS_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -222,6 +223,8 @@ def _start_training(
         "--progress", str(c.PROGRESS_PATH),
         "--models", *models,
     ]
+    if resume:
+        cmd += ["--resume", resume]
     fh = open(c.TRAIN_LOG, "w", encoding="utf-8")
     env = {**__import__("os").environ, "PYTHONUNBUFFERED": "1"}
     proc = subprocess.Popen(
@@ -374,6 +377,10 @@ def render() -> None:
         icon=":material/verified:",
     )
 
+    # 断点续训：扫描已有中间断点文件
+    ckpt_files = sorted(c.CKPT_DIR.glob("*_latest.pt")) if c.CKPT_DIR.exists() else []
+    resume_options = ["自动匹配各模型最新断点"] + [f.name for f in ckpt_files]
+
     with st.form("train_form"):
         st.markdown("#### :material/settings: 训练超参数")
         row1 = st.columns(4)
@@ -403,6 +410,28 @@ def render() -> None:
         with row2[3]:
             n_det = st.selectbox("参与训练检测器数", [16, 32], index=1)
 
+        # 断点续训
+        row3 = st.columns([1, 1.2, 2])
+        with row3[0]:
+            resume_on = st.checkbox(
+                "断点续训", value=False,
+                help="从已有断点继续训练；此时上方“训练轮数”按追加轮数计算",
+            )
+        with row3[1]:
+            resume_choice = st.selectbox(
+                "续训来源", resume_options, index=0, disabled=not resume_on,
+            )
+        with row3[2]:
+            if ckpt_files:
+                latest = ckpt_files[-1]
+                stamp = time.strftime("%m-%d %H:%M", time.localtime(latest.stat().st_mtime))
+                st.caption(
+                    f"共 {len(ckpt_files)} 个断点，最近：{latest.name}（{stamp}，"
+                    f"{latest.stat().st_size / 1024:.0f} KB）"
+                )
+            else:
+                st.caption("暂无断点；训练时设置 Checkpoint 存盘间隔即可生成。")
+
         st.caption(
             "训练模型在左侧边栏勾选：" + (
                 "、".join(c.MODEL_LABELS[m] for m in chosen_models) if chosen_models else "（未选择）"
@@ -416,6 +445,15 @@ def render() -> None:
         elif _is_running():
             st.warning("已有训练任务在运行，请先停止或等待完成。")
         else:
+            resume_arg = None
+            if resume_on:
+                if resume_choice.startswith("自动"):
+                    resume_arg = "auto"
+                elif len(chosen_models) != 1:
+                    st.warning("指定具体断点文件时，只能同时勾选一个模型。")
+                    return
+                else:
+                    resume_arg = str(c.CKPT_DIR / resume_choice)
             st.session_state.pop("done_figs", None)
             st.session_state["planned_models"] = chosen_models
             st.session_state["planned_epochs"] = epochs
@@ -425,6 +463,7 @@ def render() -> None:
                 weight_decay=float(weight_decay),
                 scheduler=SCHEDULERS[scheduler_label],
                 ckpt_every=int(ckpt_every),
+                resume=resume_arg,
             )
             st.rerun()
 
