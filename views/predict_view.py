@@ -12,8 +12,26 @@ import matplotlib.pyplot as plt
 from config import CONFIG
 from views import common as c
 
-plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+plt.rcParams["font.sans-serif"] = [
+    "Microsoft YaHei", "SimHei",
+    "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans SC",
+    "WenQuanYi Zen Hei", "Arial Unicode MS", "DejaVu Sans",
+]
 plt.rcParams["axes.unicode_minus"] = False
+
+# 云端（Linux）缺少中文系统字体时，手动注册 Noto CJK，避免图表中文显示为方块
+import matplotlib.font_manager as _fm  # noqa: E402
+
+for _fp in (
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf",
+    "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+):
+    if __import__("os").path.exists(_fp):
+        try:
+            _fm.fontManager.addfont(_fp)
+        except Exception:
+            pass
 
 
 def render() -> None:
