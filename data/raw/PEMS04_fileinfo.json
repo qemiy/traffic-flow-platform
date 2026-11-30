@@ -1,0 +1,37 @@
+{
+  "dataset": "PEMS04",
+  "full_name": "PEMS04 (Caltrans PeMS District 4)",
+  "file": "C:\\Users\\qmy\\Documents\\Trae-CN\\temp_20261123_02\\ts4_traffic\\data\\raw\\PEMS04_data.npz",
+  "size_bytes": 11871498,
+  "sha256": "6e46317aa8c87ac307fc5df9eb2a01e6d87497fbc7e881c96b21babbf171647e",
+  "url": "https://raw.githubusercontent.com/XDZhelheim/STAEformer/main/data/PEMS04/data.npz",
+  "source_repo": "https://github.com/XDZhelheim/STAEformer",
+  "original_authority": "https://pems.dot.ca.gov/",
+  "region": "美国加州旧金山湾区 (San Francisco Bay Area)",
+  "start": "2018-01-01 00:00:00",
+  "sample_interval_min": 5,
+  "n_detectors_total": 307,
+  "features": [
+    "flow",
+    "occupancy",
+    "speed"
+  ],
+  "flow_unit": "辆/5分钟",
+  "is_real_data": true,
+  "synthetic": false,
+  "npz": {
+    "shape": [
+      16992,
+      307,
+      3
+    ],
+    "keys": [
+      "data"
+    ],
+    "dtype": "float64",
+    "flow_min": 0.0,
+    "flow_max": 919.0,
+    "flow_mean": 211.7007794815878,
+    "flow_nan": 0
+  }
+}

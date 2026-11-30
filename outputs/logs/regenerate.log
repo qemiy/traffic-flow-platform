@@ -1,0 +1,76 @@
+﻿========================================================================
+  TS-4 城市交通流量预测  |  真实数据实验
+========================================================================
+  设备        : cpu
+  数据集      : PEMS04（选取 32 个连续检测器）
+  模型        : ['lstm', 'gru', 'transformer', 'tcn', 'informer']
+  数据真实性  : 真实数据 ✓  is_real_data=true  synthetic=false
+[真实数据] PEMS04 (Caltrans PeMS District 4)
+  文件: C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\data\raw\PEMS04_data.npz (SHA256=6e46317aa8c87ac3...)
+  时间: 2018-01-01 00:00:00 ~ 2018-02-28 23:55:00  间隔: 5min  检测器: 32/307  单位: 辆/5分钟
+  清洗: 缺失 0 -> 0，截断异常 0 个
+  manifest 已写入: C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\data\data_manifest.json
+  数据文件    : C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\data\raw\PEMS04_data.npz
+  SHA256      : 6e46317aa8c87ac307fc5df9eb2a01e6d87497fbc7e881c96b21babbf171647e
+  时间范围    : 2018-01-01 00:00:00 ~ 2018-02-28 23:55:00  (5 分钟采样)
+  单位        : 辆/5分钟
+  训练/验证/测试: 2018-01-01 ~ 2018-02-28
+  manifest    : C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\data\data_manifest.json
+========================================================================
+  时间步 16992，特征 37，样本数 {'train': 11877, 'val': 2531, 'test': 2521}
+
+[2/4] 计算基线 ...
+  Naive (Last Value): MAE=28.421, RMSE=44.013, MAPE=19.32%
+  Seasonal Naive (24h Prior): MAE=47.24, RMSE=79.604, MAPE=30.41%
+
+[3/4] 训练模型 ...
+
+--- LSTM ---
+  参数量: 72,128
+  epoch 01 | train_mse 0.27775 | val_mae 0.24818 | best 0.24818
+  epoch 02 | train_mse 0.11804 | val_mae 0.22325 | best 0.22325
+  epoch 03 | train_mse 0.10301 | val_mae 0.20952 | best 0.20952
+  测试集: MAE=28.213, RMSE=47.121, MAPE=18.51%
+
+--- GRU ---
+  参数量: 57,216
+  epoch 01 | train_mse 0.23703 | val_mae 0.24860 | best 0.24860
+  epoch 02 | train_mse 0.11580 | val_mae 0.21880 | best 0.21880
+  epoch 03 | train_mse 0.10012 | val_mae 0.20904 | best 0.20904
+  测试集: MAE=27.981, RMSE=44.664, MAPE=19.68%
+
+--- Transformer ---
+  参数量: 85,952
+  epoch 01 | train_mse 0.20188 | val_mae 0.22900 | best 0.22900
+  epoch 02 | train_mse 0.09348 | val_mae 0.20954 | best 0.20954
+  epoch 03 | train_mse 0.08267 | val_mae 0.19879 | best 0.19879
+  测试集: MAE=26.805, RMSE=40.409, MAPE=20.13%
+
+--- TCN ---
+  参数量: 109,056
+  epoch 01 | train_mse 0.20832 | val_mae 0.23331 | best 0.23331
+  epoch 02 | train_mse 0.10155 | val_mae 0.21290 | best 0.21290
+  epoch 03 | train_mse 0.08797 | val_mae 0.20482 | best 0.20482
+  测试集: MAE=27.246, RMSE=43.531, MAPE=19.24%
+
+--- Informer ---
+  参数量: 188,896
+  epoch 01 | train_mse 0.17840 | val_mae 0.22751 | best 0.22751
+  epoch 02 | train_mse 0.10235 | val_mae 0.21496 | best 0.21496
+  epoch 03 | train_mse 0.09083 | val_mae 0.21654 | best 0.21496
+  测试集: MAE=27.689, RMSE=42.717, MAPE=20.09%
+
+[4/4] 生成报告产物 ...
+
+模型对比（测试集，单位：辆/5 分钟）
+模型                               MAE      RMSE   MAPE(%)
+Naive (Last Value)            28.421    44.013     19.32
+Seasonal Naive (24h Prior)     47.24    79.604     30.41
+LSTM                          28.213    47.121     18.51
+GRU                           27.981    44.664     19.68
+Transformer                   26.805    40.409     20.13
+TCN                           27.246    43.531     19.24
+Informer                      27.689    42.717     20.09
+
+最佳模型: Transformer
+结果已写入 C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs\metrics.json，图表在 C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs\figures

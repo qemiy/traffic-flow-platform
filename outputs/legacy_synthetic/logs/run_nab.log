@@ -1,0 +1,87 @@
+﻿..\.venv\Scripts\python.exe : mkdir -p failed for path C:\Users\qmy\AppData\Local\matplotlib: [WinError 5] 拒绝访问。: 'C:\\
+Users\\qmy\\AppData\\Local\\matplotlib'
+所在位置 行:15 字符: 1635
++ ... M = 'dumb'; ..\.venv\Scripts\python.exe -u run_experiments.py --sourc ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (mkdir -p failed...al\\matplotlib':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Matplotlib created a temporary cache directory at C:\Users\qmy\AppData\Local\Temp\matplotlib-602r9nei because there was
+ an issue with the default path (C:\Users\qmy\AppData\Local\matplotlib); it is highly recommended to set the MPLCONFIGD
+IR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better suppo
+rt multiprocessing.
+设备: cpu | 数据源: nab | 模型: ['lstm', 'gru', 'transformer', 'tcn', 'informer']
+
+[1/4] 准备数据 ...
+  时间步 8640，特征 11，样本数 {'train': 6031, 'val': 1279, 'test': 1267}
+
+[2/4] 计算基线 ...
+  Naive（最后值）: MAE=4.911, RMSE=18.116, MAPE=7.31%
+  Seasonal Naive（24h前）: MAE=6.778, RMSE=21.146, MAPE=10.31%
+
+[3/4] 训练模型 ...
+
+--- LSTM ---
+  参数量: 55,332
+  epoch 01 | train_mse 0.59103 | val_mae 0.22971
+  epoch 02 | train_mse 0.42786 | val_mae 0.22100
+  epoch 03 | train_mse 0.41948 | val_mae 0.22758
+  epoch 04 | train_mse 0.41307 | val_mae 0.21828
+  epoch 05 | train_mse 0.40562 | val_mae 0.22141
+  epoch 06 | train_mse 0.39991 | val_mae 0.21731
+  测试集: MAE=4.598, RMSE=14.109, MAPE=6.92%
+
+--- GRU ---
+  参数量: 42,084
+  epoch 01 | train_mse 0.53319 | val_mae 0.22036
+  epoch 02 | train_mse 0.42266 | val_mae 0.20917
+  epoch 03 | train_mse 0.41272 | val_mae 0.21016
+  epoch 04 | train_mse 0.40473 | val_mae 0.20947
+  epoch 05 | train_mse 0.39946 | val_mae 0.20927
+  epoch 06 | train_mse 0.39505 | val_mae 0.20617
+  测试集: MAE=4.444, RMSE=13.825, MAPE=6.71%
+
+--- Transformer ---
+  参数量: 74,148
+  epoch 01 | train_mse 0.49094 | val_mae 0.23244
+  epoch 02 | train_mse 0.41635 | val_mae 0.22071
+  epoch 03 | train_mse 0.40457 | val_mae 0.21514
+  epoch 04 | train_mse 0.39676 | val_mae 0.23888
+  epoch 05 | train_mse 0.39209 | val_mae 0.21591
+  epoch 06 | train_mse 0.38615 | val_mae 0.21035
+  测试集: MAE=4.438, RMSE=13.963, MAPE=6.62%
+
+--- TCN ---
+  参数量: 92,260
+  epoch 01 | train_mse 0.52691 | val_mae 0.23737
+  epoch 02 | train_mse 0.42270 | val_mae 0.22791
+  epoch 03 | train_mse 0.41103 | val_mae 0.21463
+  epoch 04 | train_mse 0.40202 | val_mae 0.22324
+  epoch 05 | train_mse 0.39561 | val_mae 0.21673
+  epoch 06 | train_mse 0.39133 | val_mae 0.22531
+  测试集: MAE=4.791, RMSE=14.128, MAPE=7.2%
+
+--- Informer ---
+  参数量: 185,542
+  epoch 01 | train_mse 0.45768 | val_mae 0.22791
+  epoch 02 | train_mse 0.41695 | val_mae 0.23988
+  epoch 03 | train_mse 0.40412 | val_mae 0.22915
+  epoch 04 | train_mse 0.39776 | val_mae 0.22217
+  epoch 05 | train_mse 0.39415 | val_mae 0.21622
+  epoch 06 | train_mse 0.39219 | val_mae 0.23540
+  测试集: MAE=4.728, RMSE=14.023, MAPE=6.97%
+
+[4/4] 生成报告产物 ...
+
+模型对比（测试集，单位：辆/5 分钟）
+模型                               MAE      RMSE   MAPE(%)
+Naive（最后值）                     4.911    18.116      7.31
+Seasonal Naive（24h前）           6.778    21.146     10.31
+LSTM                           4.598    14.109      6.92
+GRU                            4.444    13.825      6.71
+Transformer                    4.438    13.963      6.62
+TCN                            4.791    14.128       7.2
+Informer                       4.728    14.023      6.97
+
+最佳模型: Transformer
+结果已写入 C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs\metrics.json，图表在 C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs\figures

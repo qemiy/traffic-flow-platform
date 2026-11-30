@@ -1,0 +1,294 @@
+{
+  "data": {
+    "source": "nab",
+    "raw_shape": [
+      8640,
+      6
+    ],
+    "resampled_shape": [
+      8640,
+      6
+    ],
+    "missing_ratio_before_clean": 0.0058,
+    "missing_ratio_after_clean": 0.0,
+    "start": "2024-03-01 00:00:00",
+    "end": "2024-03-30 23:55:00",
+    "n_series": 6,
+    "columns": [
+      "value_1",
+      "value_2",
+      "value_3",
+      "value_4",
+      "value_5",
+      "value_6"
+    ]
+  },
+  "dataset": {
+    "n_timesteps": 8640,
+    "n_features": 11,
+    "n_detectors": 6,
+    "seq_len": 12,
+    "horizon": 6,
+    "samples": {
+      "train": 6031,
+      "val": 1279,
+      "test": 1267
+    }
+  },
+  "config": {
+    "seq_len": 12,
+    "horizon": 6,
+    "stride": 1,
+    "hidden_size": 64,
+    "num_layers": 2,
+    "dropout": 0.1,
+    "d_model": 64,
+    "nhead": 4,
+    "ff_dim": 128,
+    "tcn_channels": [
+      64,
+      64,
+      64,
+      64
+    ],
+    "tcn_kernel": 3,
+    "informer_layers": 2,
+    "informer_ff": 128,
+    "prob_c": 5.0,
+    "batch_size": 64,
+    "epochs": 6,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "patience": 6,
+    "seed": 42,
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "data_source": "pems",
+    "n_detectors": 8,
+    "sample_freq_sec": 30,
+    "days": 30
+  },
+  "params": {
+    "lstm": 55332,
+    "gru": 42084,
+    "transformer": 74148,
+    "tcn": 92260,
+    "informer": 185542
+  },
+  "results": {
+    "naive": {
+      "MAE": 4.911,
+      "RMSE": 18.116,
+      "MAPE(%)": 7.31
+    },
+    "seasonal_naive": {
+      "MAE": 6.778,
+      "RMSE": 21.146,
+      "MAPE(%)": 10.31
+    },
+    "lstm": {
+      "MAE": 4.598,
+      "RMSE": 14.109,
+      "MAPE(%)": 6.92
+    },
+    "gru": {
+      "MAE": 4.444,
+      "RMSE": 13.825,
+      "MAPE(%)": 6.71
+    },
+    "transformer": {
+      "MAE": 4.438,
+      "RMSE": 13.963,
+      "MAPE(%)": 6.62
+    },
+    "tcn": {
+      "MAE": 4.791,
+      "RMSE": 14.128,
+      "MAPE(%)": 7.2
+    },
+    "informer": {
+      "MAE": 4.728,
+      "RMSE": 14.023,
+      "MAPE(%)": 6.97
+    }
+  },
+  "details": {
+    "naive": {
+      "MAE": 4.911,
+      "RMSE": 18.116,
+      "MAPE(%)": 7.31,
+      "MAE_by_horizon": [
+        3.708,
+        4.338,
+        4.844,
+        5.217,
+        5.54,
+        5.819
+      ],
+      "MAE_by_detector": [
+        5.009,
+        6.643,
+        3.16,
+        4.458,
+        5.228,
+        4.969
+      ],
+      "period": {
+        "peak_MAE": 5.194,
+        "offpeak_MAE": 4.868
+      }
+    },
+    "seasonal_naive": {
+      "MAE": 6.778,
+      "RMSE": 21.146,
+      "MAPE(%)": 10.31,
+      "MAE_by_horizon": [
+        6.64,
+        6.659,
+        6.726,
+        6.805,
+        6.864,
+        6.973
+      ],
+      "MAE_by_detector": [
+        5.84,
+        9.473,
+        4.473,
+        6.175,
+        7.513,
+        7.194
+      ],
+      "period": {
+        "peak_MAE": 5.85,
+        "offpeak_MAE": 6.92
+      }
+    },
+    "lstm": {
+      "MAE": 4.598,
+      "RMSE": 14.109,
+      "MAPE(%)": 6.92,
+      "MAE_by_horizon": [
+        4.417,
+        4.5,
+        4.602,
+        4.64,
+        4.688,
+        4.74
+      ],
+      "MAE_by_detector": [
+        4.294,
+        6.021,
+        3.305,
+        3.864,
+        5.233,
+        4.87
+      ],
+      "period": {
+        "peak_MAE": 4.397,
+        "offpeak_MAE": 4.628
+      }
+    },
+    "gru": {
+      "MAE": 4.444,
+      "RMSE": 13.825,
+      "MAPE(%)": 6.71,
+      "MAE_by_horizon": [
+        4.187,
+        4.348,
+        4.383,
+        4.506,
+        4.586,
+        4.655
+      ],
+      "MAE_by_detector": [
+        4.145,
+        6.131,
+        2.888,
+        3.89,
+        5.044,
+        4.567
+      ],
+      "period": {
+        "peak_MAE": 4.18,
+        "offpeak_MAE": 4.485
+      }
+    },
+    "transformer": {
+      "MAE": 4.438,
+      "RMSE": 13.963,
+      "MAPE(%)": 6.62,
+      "MAE_by_horizon": [
+        4.012,
+        4.436,
+        4.445,
+        4.364,
+        4.727,
+        4.644
+      ],
+      "MAE_by_detector": [
+        4.322,
+        6.073,
+        2.983,
+        3.82,
+        5.25,
+        4.18
+      ],
+      "period": {
+        "peak_MAE": 4.379,
+        "offpeak_MAE": 4.447
+      }
+    },
+    "tcn": {
+      "MAE": 4.791,
+      "RMSE": 14.128,
+      "MAPE(%)": 7.2,
+      "MAE_by_horizon": [
+        4.621,
+        4.813,
+        4.706,
+        4.823,
+        4.929,
+        4.856
+      ],
+      "MAE_by_detector": [
+        4.18,
+        6.036,
+        3.21,
+        4.339,
+        5.096,
+        5.886
+      ],
+      "period": {
+        "peak_MAE": 4.671,
+        "offpeak_MAE": 4.809
+      }
+    },
+    "informer": {
+      "MAE": 4.728,
+      "RMSE": 14.023,
+      "MAPE(%)": 6.97,
+      "MAE_by_horizon": [
+        4.46,
+        4.558,
+        4.666,
+        4.772,
+        4.907,
+        5.005
+      ],
+      "MAE_by_detector": [
+        4.31,
+        6.585,
+        3.043,
+        4.146,
+        5.777,
+        4.508
+      ],
+      "period": {
+        "peak_MAE": 4.815,
+        "offpeak_MAE": 4.715
+      }
+    }
+  },
+  "best_model": "transformer",
+  "prediction_day": "2024-03-27"
+}

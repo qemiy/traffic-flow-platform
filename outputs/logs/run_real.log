@@ -1,0 +1,200 @@
+========================================================================
+  TS-4 城市交通流量预测  |  真实数据实验
+========================================================================
+  设备        : cpu
+  数据集      : PEMS04（选取 32 个连续检测器）
+  模型        : ['lstm', 'gru', 'transformer', 'tcn', 'informer']
+  数据真实性  : 真实数据 ✓  is_real_data=true  synthetic=false
+[真实数据] PEMS04 (Caltrans PeMS District 4)
+  文件: C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\data\raw\PEMS04_data.npz (SHA256=6e46317aa8c87ac3...)
+  时间: 2018-01-01 00:00:00 ~ 2018-02-28 23:55:00  间隔: 5min  检测器: 32/307  单位: 辆/5分钟
+  清洗: 缺失 0 -> 0，截断异常 0 个
+  manifest 已写入: C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\data\data_manifest.json
+  数据文件    : C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\data\raw\PEMS04_data.npz
+  SHA256      : 6e46317aa8c87ac307fc5df9eb2a01e6d87497fbc7e881c96b21babbf171647e
+  时间范围    : 2018-01-01 00:00:00 ~ 2018-02-28 23:55:00  (5 分钟采样)
+  单位        : 辆/5分钟
+  训练/验证/测试: 2018-01-01 ~ 2018-02-28
+  manifest    : C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\data\data_manifest.json
+========================================================================
+  时间步 16992，特征 37，样本数 {'train': 11877, 'val': 2531, 'test': 2521}
+
+[2/4] 计算基线 ...
+  Naive (Last Value): MAE=28.421, RMSE=44.013, MAPE=19.32%
+  Seasonal Naive (24h Prior): MAE=47.24, RMSE=79.604, MAPE=30.41%
+
+[3/4] 训练模型 ...
+
+--- LSTM ---
+  参数量: 72,128
+  epoch 01 | train_mse 0.27775 | val_mae 0.24818 | best 0.24818
+  epoch 02 | train_mse 0.11804 | val_mae 0.22325 | best 0.22325
+  epoch 03 | train_mse 0.10301 | val_mae 0.20952 | best 0.20952
+  epoch 04 | train_mse 0.09478 | val_mae 0.20618 | best 0.20618
+  epoch 05 | train_mse 0.08896 | val_mae 0.20060 | best 0.20060
+  epoch 06 | train_mse 0.08483 | val_mae 0.19872 | best 0.19872
+  epoch 07 | train_mse 0.08242 | val_mae 0.19616 | best 0.19616
+  epoch 08 | train_mse 0.08010 | val_mae 0.19519 | best 0.19519
+  epoch 09 | train_mse 0.07823 | val_mae 0.19742 | best 0.19519
+  epoch 10 | train_mse 0.07693 | val_mae 0.19128 | best 0.19128
+  epoch 11 | train_mse 0.07567 | val_mae 0.18958 | best 0.18958
+  epoch 12 | train_mse 0.07512 | val_mae 0.19070 | best 0.18958
+  epoch 13 | train_mse 0.07447 | val_mae 0.18979 | best 0.18958
+  epoch 14 | train_mse 0.07384 | val_mae 0.19208 | best 0.18958
+  epoch 15 | train_mse 0.07232 | val_mae 0.18903 | best 0.18903
+  epoch 16 | train_mse 0.07205 | val_mae 0.18878 | best 0.18878
+  epoch 17 | train_mse 0.07186 | val_mae 0.19027 | best 0.18878
+  epoch 18 | train_mse 0.07128 | val_mae 0.18916 | best 0.18878
+  epoch 19 | train_mse 0.07129 | val_mae 0.19144 | best 0.18878
+  epoch 20 | train_mse 0.07072 | val_mae 0.18840 | best 0.18840
+  epoch 21 | train_mse 0.07045 | val_mae 0.18953 | best 0.18840
+  epoch 22 | train_mse 0.07037 | val_mae 0.18914 | best 0.18840
+  epoch 23 | train_mse 0.07024 | val_mae 0.18854 | best 0.18840
+  epoch 24 | train_mse 0.06991 | val_mae 0.18881 | best 0.18840
+  epoch 25 | train_mse 0.06968 | val_mae 0.18771 | best 0.18771
+  epoch 26 | train_mse 0.06963 | val_mae 0.18808 | best 0.18771
+  epoch 27 | train_mse 0.06968 | val_mae 0.18759 | best 0.18759
+  epoch 28 | train_mse 0.06957 | val_mae 0.18971 | best 0.18759
+  epoch 29 | train_mse 0.06957 | val_mae 0.18918 | best 0.18759
+  测试集: MAE=25.156, RMSE=39.991, MAPE=16.27%
+
+--- GRU ---
+  参数量: 57,216
+  epoch 01 | train_mse 0.24039 | val_mae 0.24370 | best 0.24370
+  epoch 02 | train_mse 0.11311 | val_mae 0.21668 | best 0.21668
+  epoch 03 | train_mse 0.09887 | val_mae 0.20695 | best 0.20695
+  epoch 04 | train_mse 0.09180 | val_mae 0.20094 | best 0.20094
+  epoch 05 | train_mse 0.08711 | val_mae 0.19537 | best 0.19537
+  epoch 06 | train_mse 0.08372 | val_mae 0.19138 | best 0.19138
+  epoch 07 | train_mse 0.08135 | val_mae 0.19236 | best 0.19138
+  epoch 08 | train_mse 0.07972 | val_mae 0.18766 | best 0.18766
+  epoch 09 | train_mse 0.07839 | val_mae 0.18517 | best 0.18517
+  epoch 10 | train_mse 0.07746 | val_mae 0.18497 | best 0.18497
+  epoch 11 | train_mse 0.07641 | val_mae 0.18462 | best 0.18462
+  epoch 12 | train_mse 0.07560 | val_mae 0.18473 | best 0.18462
+  epoch 13 | train_mse 0.07511 | val_mae 0.18515 | best 0.18462
+  epoch 14 | train_mse 0.07451 | val_mae 0.18190 | best 0.18190
+  epoch 15 | train_mse 0.07428 | val_mae 0.18488 | best 0.18190
+  epoch 16 | train_mse 0.07394 | val_mae 0.18386 | best 0.18190
+  epoch 17 | train_mse 0.07332 | val_mae 0.18364 | best 0.18190
+  epoch 18 | train_mse 0.07223 | val_mae 0.18007 | best 0.18007
+  epoch 19 | train_mse 0.07190 | val_mae 0.17984 | best 0.17984
+  epoch 20 | train_mse 0.07180 | val_mae 0.18036 | best 0.17984
+  epoch 21 | train_mse 0.07173 | val_mae 0.18125 | best 0.17984
+  epoch 22 | train_mse 0.07160 | val_mae 0.18111 | best 0.17984
+  epoch 23 | train_mse 0.07089 | val_mae 0.18006 | best 0.17984
+  epoch 24 | train_mse 0.07078 | val_mae 0.17971 | best 0.17971
+  epoch 25 | train_mse 0.07068 | val_mae 0.17988 | best 0.17971
+  epoch 26 | train_mse 0.07053 | val_mae 0.17977 | best 0.17971
+  epoch 27 | train_mse 0.07046 | val_mae 0.18049 | best 0.17971
+  epoch 28 | train_mse 0.07019 | val_mae 0.17963 | best 0.17963
+  epoch 29 | train_mse 0.07015 | val_mae 0.17980 | best 0.17963
+  测试集: MAE=23.789, RMSE=37.465, MAPE=16.02%
+
+--- Transformer ---
+  参数量: 85,952
+  epoch 01 | train_mse 0.19206 | val_mae 0.22536 | best 0.22536
+  epoch 02 | train_mse 0.09288 | val_mae 0.20721 | best 0.20721
+  epoch 03 | train_mse 0.08213 | val_mae 0.19711 | best 0.19711
+  epoch 04 | train_mse 0.07654 | val_mae 0.19214 | best 0.19214
+  epoch 05 | train_mse 0.07349 | val_mae 0.18943 | best 0.18943
+  epoch 06 | train_mse 0.07116 | val_mae 0.18531 | best 0.18531
+  epoch 07 | train_mse 0.06959 | val_mae 0.18378 | best 0.18378
+  epoch 08 | train_mse 0.06838 | val_mae 0.18232 | best 0.18232
+  epoch 09 | train_mse 0.06738 | val_mae 0.18090 | best 0.18090
+  epoch 10 | train_mse 0.06641 | val_mae 0.18151 | best 0.18090
+  epoch 11 | train_mse 0.06569 | val_mae 0.17864 | best 0.17864
+  epoch 12 | train_mse 0.06500 | val_mae 0.17930 | best 0.17864
+  epoch 13 | train_mse 0.06421 | val_mae 0.17821 | best 0.17821
+  epoch 14 | train_mse 0.06361 | val_mae 0.17848 | best 0.17821
+  epoch 15 | train_mse 0.06322 | val_mae 0.17856 | best 0.17821
+  epoch 16 | train_mse 0.06256 | val_mae 0.17754 | best 0.17754
+  epoch 17 | train_mse 0.06220 | val_mae 0.18023 | best 0.17754
+  epoch 18 | train_mse 0.06179 | val_mae 0.17738 | best 0.17738
+  epoch 19 | train_mse 0.06129 | val_mae 0.17740 | best 0.17738
+  epoch 20 | train_mse 0.06099 | val_mae 0.17699 | best 0.17699
+  epoch 21 | train_mse 0.06047 | val_mae 0.17821 | best 0.17699
+  epoch 22 | train_mse 0.06017 | val_mae 0.18032 | best 0.17699
+  epoch 23 | train_mse 0.05991 | val_mae 0.17784 | best 0.17699
+  epoch 24 | train_mse 0.05835 | val_mae 0.17640 | best 0.17640
+  epoch 25 | train_mse 0.05808 | val_mae 0.17485 | best 0.17485
+  epoch 26 | train_mse 0.05800 | val_mae 0.17512 | best 0.17485
+  epoch 27 | train_mse 0.05776 | val_mae 0.17545 | best 0.17485
+  epoch 28 | train_mse 0.05754 | val_mae 0.17481 | best 0.17481
+  epoch 29 | train_mse 0.05748 | val_mae 0.17516 | best 0.17481
+  测试集: MAE=23.069, RMSE=36.33, MAPE=15.77%
+
+--- TCN ---
+  参数量: 109,056
+  epoch 01 | train_mse 0.22252 | val_mae 0.23445 | best 0.23445
+  epoch 02 | train_mse 0.10255 | val_mae 0.21471 | best 0.21471
+  epoch 03 | train_mse 0.08871 | val_mae 0.20827 | best 0.20827
+  epoch 04 | train_mse 0.08090 | val_mae 0.19841 | best 0.19841
+  epoch 05 | train_mse 0.07620 | val_mae 0.19299 | best 0.19299
+  epoch 06 | train_mse 0.07289 | val_mae 0.19140 | best 0.19140
+  epoch 07 | train_mse 0.07076 | val_mae 0.18777 | best 0.18777
+  epoch 08 | train_mse 0.06924 | val_mae 0.18734 | best 0.18734
+  epoch 09 | train_mse 0.06796 | val_mae 0.18563 | best 0.18563
+  epoch 10 | train_mse 0.06698 | val_mae 0.18378 | best 0.18378
+  epoch 11 | train_mse 0.06600 | val_mae 0.18367 | best 0.18367
+  epoch 12 | train_mse 0.06520 | val_mae 0.18360 | best 0.18360
+  epoch 13 | train_mse 0.06469 | val_mae 0.18362 | best 0.18360
+  epoch 14 | train_mse 0.06406 | val_mae 0.18248 | best 0.18248
+  epoch 15 | train_mse 0.06363 | val_mae 0.18150 | best 0.18150
+  epoch 16 | train_mse 0.06307 | val_mae 0.18133 | best 0.18133
+  epoch 17 | train_mse 0.06263 | val_mae 0.18026 | best 0.18026
+  epoch 18 | train_mse 0.06220 | val_mae 0.17991 | best 0.17991
+  epoch 19 | train_mse 0.06188 | val_mae 0.18093 | best 0.17991
+  epoch 20 | train_mse 0.06154 | val_mae 0.18019 | best 0.17991
+  epoch 21 | train_mse 0.06125 | val_mae 0.18111 | best 0.17991
+  epoch 22 | train_mse 0.05999 | val_mae 0.17800 | best 0.17800
+  epoch 23 | train_mse 0.05975 | val_mae 0.17771 | best 0.17771
+  epoch 24 | train_mse 0.05962 | val_mae 0.17854 | best 0.17771
+  epoch 25 | train_mse 0.05938 | val_mae 0.17872 | best 0.17771
+  epoch 26 | train_mse 0.05925 | val_mae 0.17785 | best 0.17771
+  epoch 27 | train_mse 0.05865 | val_mae 0.17742 | best 0.17742
+  epoch 28 | train_mse 0.05852 | val_mae 0.17757 | best 0.17742
+  epoch 29 | train_mse 0.05833 | val_mae 0.17731 | best 0.17731
+  测试集: MAE=23.645, RMSE=37.671, MAPE=16.12%
+
+--- Informer ---
+  参数量: 188,896
+  epoch 01 | train_mse 0.17241 | val_mae 0.23510 | best 0.23510
+  epoch 02 | train_mse 0.10382 | val_mae 0.21249 | best 0.21249
+  epoch 03 | train_mse 0.09181 | val_mae 0.20833 | best 0.20833
+  epoch 04 | train_mse 0.08468 | val_mae 0.19747 | best 0.19747
+  epoch 05 | train_mse 0.08016 | val_mae 0.18665 | best 0.18665
+  epoch 06 | train_mse 0.07692 | val_mae 0.18778 | best 0.18665
+  epoch 07 | train_mse 0.07450 | val_mae 0.19082 | best 0.18665
+  epoch 08 | train_mse 0.07281 | val_mae 0.18800 | best 0.18665
+  epoch 09 | train_mse 0.06946 | val_mae 0.18298 | best 0.18298
+  epoch 10 | train_mse 0.06854 | val_mae 0.18271 | best 0.18271
+  epoch 11 | train_mse 0.06805 | val_mae 0.18147 | best 0.18147
+  epoch 12 | train_mse 0.06750 | val_mae 0.18215 | best 0.18147
+  epoch 13 | train_mse 0.06685 | val_mae 0.18405 | best 0.18147
+  epoch 14 | train_mse 0.06617 | val_mae 0.18238 | best 0.18147
+  epoch 15 | train_mse 0.06489 | val_mae 0.18097 | best 0.18097
+  epoch 16 | train_mse 0.06442 | val_mae 0.18024 | best 0.18024
+  epoch 17 | train_mse 0.06413 | val_mae 0.18088 | best 0.18024
+  epoch 18 | train_mse 0.06389 | val_mae 0.18202 | best 0.18024
+  epoch 19 | train_mse 0.06364 | val_mae 0.18074 | best 0.18024
+  epoch 20 | train_mse 0.06299 | val_mae 0.18038 | best 0.18024
+  epoch 21 | train_mse 0.06285 | val_mae 0.18122 | best 0.18024
+  epoch 22 | train_mse 0.06267 | val_mae 0.18059 | best 0.18024
+  早停于第 22 轮（最佳 val_mae=0.18024）
+  测试集: MAE=24.107, RMSE=37.864, MAPE=16.01%
+
+[4/4] 生成报告产物 ...
+
+模型对比（测试集，单位：辆/5 分钟）
+模型                               MAE      RMSE   MAPE(%)
+Naive (Last Value)            28.421    44.013     19.32
+Seasonal Naive (24h Prior)     47.24    79.604     30.41
+LSTM                          25.156    39.991     16.27
+GRU                           23.789    37.465     16.02
+Transformer                   23.069     36.33     15.77
+TCN                           23.645    37.671     16.12
+Informer                      24.107    37.864     16.01
+
+最佳模型: Transformer
+结果已写入 C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs\metrics.json，图表在 C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs\figures

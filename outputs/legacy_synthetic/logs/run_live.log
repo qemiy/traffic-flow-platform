@@ -1,0 +1,144 @@
+﻿..\.venv\Scripts\python.exe : mkdir -p failed for path C:\Users\qmy\AppData\Local\matplotlib: [WinError 5] 拒绝访问。: 'C:\\
+Users\\qmy\\AppData\\Local\\matplotlib'
+所在位置 行:15 字符: 1635
++ ... M = 'dumb'; ..\.venv\Scripts\python.exe -u run_experiments.py --sourc ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (mkdir -p failed...al\\matplotlib':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Matplotlib created a temporary cache directory at C:\Users\qmy\AppData\Local\Temp\matplotlib-pzkyxy0q because there was
+ an issue with the default path (C:\Users\qmy\AppData\Local\matplotlib); it is highly recommended to set the MPLCONFIGD
+IR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better suppo
+rt multiprocessing.
+设备: cpu | 数据源: pems | 模型: ['lstm', 'gru', 'transformer', 'tcn', 'informer']
+
+[1/4] 准备数据 ...
+  时间步 8640，特征 13，样本数 {'train': 6031, 'val': 1279, 'test': 1267}
+
+[2/4] 计算基线 ...
+  Naive（最后值）: MAE=7.843, RMSE=14.592, MAPE=11.84%
+  Seasonal Naive（24h前）: MAE=15.771, RMSE=22.986, MAPE=25.46%
+
+[3/4] 训练模型 ...
+
+--- LSTM ---
+  参数量: 56,624
+  epoch 01 | train_mse 0.50426 | val_mae 0.34845
+  epoch 02 | train_mse 0.32240 | val_mae 0.34471
+  epoch 03 | train_mse 0.30678 | val_mae 0.33347
+  epoch 04 | train_mse 0.29693 | val_mae 0.33577
+  epoch 05 | train_mse 0.28888 | val_mae 0.32444
+  epoch 06 | train_mse 0.28003 | val_mae 0.32238
+  epoch 07 | train_mse 0.27047 | val_mae 0.32128
+  epoch 08 | train_mse 0.26389 | val_mae 0.31735
+  epoch 09 | train_mse 0.25864 | val_mae 0.31265
+  epoch 10 | train_mse 0.25354 | val_mae 0.30704
+  epoch 11 | train_mse 0.24741 | val_mae 0.30863
+  epoch 12 | train_mse 0.24364 | val_mae 0.30862
+  epoch 13 | train_mse 0.23989 | val_mae 0.30732
+  epoch 14 | train_mse 0.23395 | val_mae 0.31631
+  epoch 15 | train_mse 0.23049 | val_mae 0.30479
+  epoch 16 | train_mse 0.22809 | val_mae 0.31258
+  epoch 17 | train_mse 0.22605 | val_mae 0.30972
+  epoch 18 | train_mse 0.22331 | val_mae 0.31330
+  epoch 19 | train_mse 0.21967 | val_mae 0.31162
+  epoch 20 | train_mse 0.21831 | val_mae 0.31199
+  epoch 21 | train_mse 0.21731 | val_mae 0.31517
+  早停于第 21 轮（最佳 val_mae=0.30479）
+  测试集: MAE=7.189, RMSE=12.646, MAPE=11.01%
+
+--- GRU ---
+  参数量: 43,248
+  epoch 01 | train_mse 0.43572 | val_mae 0.34131
+  epoch 02 | train_mse 0.31364 | val_mae 0.33235
+  epoch 03 | train_mse 0.29670 | val_mae 0.31794
+  epoch 04 | train_mse 0.28134 | val_mae 0.30017
+  epoch 05 | train_mse 0.27082 | val_mae 0.29935
+  epoch 06 | train_mse 0.26312 | val_mae 0.30553
+  epoch 07 | train_mse 0.25938 | val_mae 0.29083
+  epoch 08 | train_mse 0.25531 | val_mae 0.28430
+  epoch 09 | train_mse 0.25201 | val_mae 0.29118
+  epoch 10 | train_mse 0.24965 | val_mae 0.28594
+  epoch 11 | train_mse 0.24693 | val_mae 0.28717
+  epoch 12 | train_mse 0.24418 | val_mae 0.28817
+  epoch 13 | train_mse 0.24269 | val_mae 0.28033
+  epoch 14 | train_mse 0.24189 | val_mae 0.28323
+  epoch 15 | train_mse 0.24147 | val_mae 0.28848
+  epoch 16 | train_mse 0.23899 | val_mae 0.28335
+  epoch 17 | train_mse 0.23815 | val_mae 0.28232
+  epoch 18 | train_mse 0.23695 | val_mae 0.28077
+  epoch 19 | train_mse 0.23792 | val_mae 0.28141
+  早停于第 19 轮（最佳 val_mae=0.28033）
+  测试集: MAE=6.77, RMSE=12.093, MAPE=10.53%
+
+--- Transformer ---
+  参数量: 75,056
+  epoch 01 | train_mse 0.38532 | val_mae 0.31774
+  epoch 02 | train_mse 0.26961 | val_mae 0.30339
+  epoch 03 | train_mse 0.25475 | val_mae 0.28884
+  epoch 04 | train_mse 0.24324 | val_mae 0.28462
+  epoch 05 | train_mse 0.23789 | val_mae 0.29614
+  epoch 06 | train_mse 0.23257 | val_mae 0.29494
+  epoch 07 | train_mse 0.22889 | val_mae 0.29568
+  epoch 08 | train_mse 0.21978 | val_mae 0.28801
+  epoch 09 | train_mse 0.21586 | val_mae 0.30776
+  epoch 10 | train_mse 0.21341 | val_mae 0.30586
+  早停于第 10 轮（最佳 val_mae=0.28462）
+  测试集: MAE=6.921, RMSE=12.162, MAPE=10.86%
+
+--- TCN ---
+  参数量: 93,552
+  epoch 01 | train_mse 0.42795 | val_mae 0.32734
+  epoch 02 | train_mse 0.30440 | val_mae 0.32851
+  epoch 03 | train_mse 0.28191 | val_mae 0.31081
+  epoch 04 | train_mse 0.26676 | val_mae 0.30762
+  epoch 05 | train_mse 0.25517 | val_mae 0.29202
+  epoch 06 | train_mse 0.24738 | val_mae 0.29070
+  epoch 07 | train_mse 0.24132 | val_mae 0.30234
+  epoch 08 | train_mse 0.23768 | val_mae 0.29403
+  epoch 09 | train_mse 0.23250 | val_mae 0.28675
+  epoch 10 | train_mse 0.22998 | val_mae 0.29123
+  epoch 11 | train_mse 0.22734 | val_mae 0.28557
+  epoch 12 | train_mse 0.22444 | val_mae 0.28829
+  epoch 13 | train_mse 0.22104 | val_mae 0.29926
+  epoch 14 | train_mse 0.22014 | val_mae 0.29179
+  epoch 15 | train_mse 0.21356 | val_mae 0.29555
+  epoch 16 | train_mse 0.21200 | val_mae 0.29433
+  epoch 17 | train_mse 0.20978 | val_mae 0.29761
+  早停于第 17 轮（最佳 val_mae=0.28557）
+  测试集: MAE=6.796, RMSE=12.137, MAPE=10.39%
+
+--- Informer ---
+  参数量: 185,800
+  epoch 01 | train_mse 0.40280 | val_mae 0.42512
+  epoch 02 | train_mse 0.29749 | val_mae 0.31954
+  epoch 03 | train_mse 0.28084 | val_mae 0.34757
+  epoch 04 | train_mse 0.27304 | val_mae 0.30422
+  epoch 05 | train_mse 0.26551 | val_mae 0.35837
+  epoch 06 | train_mse 0.26304 | val_mae 0.31098
+  epoch 07 | train_mse 0.25581 | val_mae 0.31740
+  epoch 08 | train_mse 0.24416 | val_mae 0.30105
+  epoch 09 | train_mse 0.23982 | val_mae 0.30012
+  epoch 10 | train_mse 0.23909 | val_mae 0.30035
+  epoch 11 | train_mse 0.23310 | val_mae 0.32292
+  epoch 12 | train_mse 0.23082 | val_mae 0.30985
+  epoch 13 | train_mse 0.22472 | val_mae 0.31302
+  epoch 14 | train_mse 0.22144 | val_mae 0.30859
+  epoch 15 | train_mse 0.22043 | val_mae 0.30761
+  早停于第 15 轮（最佳 val_mae=0.30012）
+  测试集: MAE=7.218, RMSE=12.688, MAPE=10.98%
+
+[4/4] 生成报告产物 ...
+
+模型对比（测试集，单位：辆/5 分钟）
+模型                               MAE      RMSE   MAPE(%)
+Naive（最后值）                     7.843    14.592     11.84
+Seasonal Naive（24h前）          15.771    22.986     25.46
+LSTM                           7.189    12.646     11.01
+GRU                             6.77    12.093     10.53
+Transformer                    6.921    12.162     10.86
+TCN                            6.796    12.137     10.39
+Informer                       7.218    12.688     10.98
+
+最佳模型: GRU
+结果已写入 C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs\metrics.json，图表在 C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs\figures

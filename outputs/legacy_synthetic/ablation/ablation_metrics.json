@@ -1,0 +1,132 @@
+{
+  "variants": [
+    "full",
+    "no_time_feats",
+    "single_detector",
+    "short_window",
+    "long_window",
+    "no_clip",
+    "recursive"
+  ],
+  "results": {
+    "full": {
+      "MAE": 6.777,
+      "RMSE": 12.037,
+      "MAPE(%)": 10.59,
+      "MAE_by_horizon": [
+        4.882,
+        6.031,
+        6.78,
+        7.315,
+        7.698,
+        7.958
+      ],
+      "params": 43248,
+      "n_features": 13,
+      "seq_len": 12,
+      "train_time_s": 27.4
+    },
+    "no_time_feats": {
+      "MAE": 6.849,
+      "RMSE": 12.23,
+      "MAPE(%)": 10.6,
+      "MAE_by_horizon": [
+        4.856,
+        5.991,
+        6.786,
+        7.359,
+        7.848,
+        8.254
+      ],
+      "params": 42288,
+      "n_features": 8,
+      "seq_len": 12,
+      "train_time_s": 20.2
+    },
+    "single_detector": {
+      "MAE": 7.98,
+      "RMSE": 12.805,
+      "MAPE(%)": 11.57,
+      "MAE_by_horizon": [
+        5.344,
+        6.87,
+        7.691,
+        8.733,
+        9.244,
+        9.994
+      ],
+      "params": 39174,
+      "n_features": 6,
+      "seq_len": 12,
+      "train_time_s": 14.2
+    },
+    "short_window": {
+      "MAE": 6.67,
+      "RMSE": 11.963,
+      "MAPE(%)": 10.33,
+      "MAE_by_horizon": [
+        4.863,
+        5.963,
+        6.676,
+        7.179,
+        7.544,
+        7.797
+      ],
+      "params": 43248,
+      "n_features": 13,
+      "seq_len": 6,
+      "train_time_s": 14.7
+    },
+    "long_window": {
+      "MAE": 6.794,
+      "RMSE": 12.051,
+      "MAPE(%)": 10.72,
+      "MAE_by_horizon": [
+        4.966,
+        6.095,
+        6.784,
+        7.302,
+        7.694,
+        7.92
+      ],
+      "params": 43248,
+      "n_features": 13,
+      "seq_len": 24,
+      "train_time_s": 32.3
+    },
+    "no_clip": {
+      "MAE": 6.791,
+      "RMSE": 12.04,
+      "MAPE(%)": 10.63,
+      "MAE_by_horizon": [
+        4.887,
+        6.039,
+        6.791,
+        7.331,
+        7.717,
+        7.979
+      ],
+      "params": 43248,
+      "n_features": 13,
+      "seq_len": 12,
+      "train_time_s": 25.3
+    },
+    "recursive": {
+      "MAE": 7.038,
+      "RMSE": 12.542,
+      "MAPE(%)": 10.61,
+      "MAE_by_horizon": [
+        4.562,
+        5.964,
+        6.903,
+        7.626,
+        8.262,
+        8.911
+      ],
+      "params": 40648,
+      "n_features": 13,
+      "seq_len": 12,
+      "train_time_s": 29.2
+    }
+  }
+}

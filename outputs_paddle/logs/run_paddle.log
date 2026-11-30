@@ -1,0 +1,228 @@
+﻿..\.venv\Scripts\python.exe : INFO: Could not find files for the given pattern(s).
+所在位置 行:15 字符: 1709
++ ... | Out-Null; ..\.venv\Scripts\python.exe -u run_experiments_paddle.py  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO: Could not...ven pattern(s).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\.venv\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:7
+12: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download a
+nd install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+========================================================================
+  TS-4 城市交通流量预测  |  飞桨 PaddlePaddle 真实数据实验
+========================================================================
+  框架        : PaddlePaddle 3.3.1 (CPU)
+  数据集      : PEMS04（选取 32 个连续检测器）
+  模型        : ['lstm', 'gru', 'transformer', 'tcn', 'informer']
+  数据真实性  : 真实数据 ✓  is_real_data=true  synthetic=false
+[真实数据] PEMS04 (Caltrans PeMS District 4)
+  文件: C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\data\raw\PEMS04_data.npz (SHA256=6e46317aa8c87ac3...)
+  时间: 2018-01-01 00:00:00 ~ 2018-02-28 23:55:00  间隔: 5min  检测器: 32/307  单位: 辆/5分钟
+  清洗: 缺失 0 -> 0，截断异常 0 个
+  manifest 已写入: C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\data\data_manifest.json
+  数据文件    : C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\data\raw\PEMS04_data.npz
+  SHA256      : 6e46317aa8c87ac307fc5df9eb2a01e6d87497fbc7e881c96b21babbf171647e
+  时间范围    : 2018-01-01 00:00:00 ~ 2018-02-28 23:55:00  (5 分钟采样)
+  单位        : 辆/5分钟
+  manifest    : C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\data\data_manifest.json
+========================================================================
+  时间步 16992，特征 37，样本数 {'train': 11877, 'val': 2531, 'test': 2521}
+
+[1/3] 计算基线 ...
+  Naive（最后值）: MAE=28.421, RMSE=44.013, MAPE=19.32%
+  Seasonal Naive（24h前）: MAE=47.24, RMSE=79.604, MAPE=30.41%
+
+[2/3] 训练飞桨模型 ...
+
+--- LSTM（Paddle）---
+  参数量: 72,128
+  epoch 01 | train_mse 0.26641 | val_mae 0.24503
+  epoch 02 | train_mse 0.11818 | val_mae 0.22097
+  epoch 03 | train_mse 0.10310 | val_mae 0.21186
+  epoch 04 | train_mse 0.09511 | val_mae 0.20684
+  epoch 05 | train_mse 0.08997 | val_mae 0.20947
+  epoch 06 | train_mse 0.08611 | val_mae 0.19953
+  epoch 07 | train_mse 0.08265 | val_mae 0.19946
+  epoch 08 | train_mse 0.08042 | val_mae 0.19664
+  epoch 09 | train_mse 0.07856 | val_mae 0.19295
+  epoch 10 | train_mse 0.07728 | val_mae 0.19461
+  epoch 11 | train_mse 0.07592 | val_mae 0.19352
+  epoch 12 | train_mse 0.07496 | val_mae 0.19611
+  epoch 13 | train_mse 0.07336 | val_mae 0.19251
+  epoch 14 | train_mse 0.07316 | val_mae 0.19091
+  epoch 15 | train_mse 0.07284 | val_mae 0.19170
+  epoch 16 | train_mse 0.07243 | val_mae 0.19186
+  epoch 17 | train_mse 0.07208 | val_mae 0.19288
+  epoch 18 | train_mse 0.07145 | val_mae 0.19091
+  epoch 19 | train_mse 0.07110 | val_mae 0.19127
+  epoch 20 | train_mse 0.07097 | val_mae 0.19227
+  早停于第 20 轮（最佳 val_mae=0.19091）
+  用时 35s，权重已保存: C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs_paddle\checkpoints\lstm.pdparams
+  测试集: MAE=25.31, RMSE=39.743, MAPE=17.41%
+
+--- GRU（Paddle）---
+  参数量: 57,216
+  epoch 01 | train_mse 0.23285 | val_mae 0.23959
+  epoch 02 | train_mse 0.11452 | val_mae 0.21937
+  epoch 03 | train_mse 0.10073 | val_mae 0.20765
+  epoch 04 | train_mse 0.09287 | val_mae 0.20118
+  epoch 05 | train_mse 0.08755 | val_mae 0.19605
+  epoch 06 | train_mse 0.08399 | val_mae 0.19123
+  epoch 07 | train_mse 0.08160 | val_mae 0.19271
+  epoch 08 | train_mse 0.07960 | val_mae 0.18880
+  epoch 09 | train_mse 0.07840 | val_mae 0.18630
+  epoch 10 | train_mse 0.07721 | val_mae 0.18728
+  epoch 11 | train_mse 0.07666 | val_mae 0.18363
+  epoch 12 | train_mse 0.07570 | val_mae 0.18654
+  epoch 13 | train_mse 0.07502 | val_mae 0.18495
+  epoch 14 | train_mse 0.07446 | val_mae 0.18212
+  epoch 15 | train_mse 0.07411 | val_mae 0.18212
+  epoch 16 | train_mse 0.07361 | val_mae 0.18206
+  epoch 17 | train_mse 0.07327 | val_mae 0.18352
+  epoch 18 | train_mse 0.07316 | val_mae 0.18493
+  epoch 19 | train_mse 0.07304 | val_mae 0.18175
+  epoch 20 | train_mse 0.07253 | val_mae 0.18270
+  epoch 21 | train_mse 0.07221 | val_mae 0.18245
+  epoch 22 | train_mse 0.07167 | val_mae 0.18162
+  epoch 23 | train_mse 0.07144 | val_mae 0.18515
+  epoch 24 | train_mse 0.07131 | val_mae 0.18251
+  epoch 25 | train_mse 0.07128 | val_mae 0.18168
+  epoch 26 | train_mse 0.07001 | val_mae 0.18152
+  epoch 27 | train_mse 0.06999 | val_mae 0.18105
+  epoch 28 | train_mse 0.06965 | val_mae 0.18111
+  epoch 29 | train_mse 0.06980 | val_mae 0.18179
+  epoch 30 | train_mse 0.06962 | val_mae 0.18124
+  用时 45s，权重已保存: C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs_paddle\checkpoints\gru.pdparams
+  测试集: MAE=24.274, RMSE=37.974, MAPE=16.27%
+
+--- Transformer（Paddle）---
+  参数量: 85,952
+  epoch 01 | train_mse 0.31981 | val_mae 0.24703
+  epoch 02 | train_mse 0.10860 | val_mae 0.21941
+  epoch 03 | train_mse 0.09131 | val_mae 0.20587
+  epoch 04 | train_mse 0.08332 | val_mae 0.19882
+  epoch 05 | train_mse 0.07875 | val_mae 0.19427
+  epoch 06 | train_mse 0.07585 | val_mae 0.19084
+  epoch 07 | train_mse 0.07374 | val_mae 0.19049
+  epoch 08 | train_mse 0.07190 | val_mae 0.18723
+  epoch 09 | train_mse 0.07054 | val_mae 0.18507
+  epoch 10 | train_mse 0.06956 | val_mae 0.18468
+  epoch 11 | train_mse 0.06863 | val_mae 0.18376
+  epoch 12 | train_mse 0.06770 | val_mae 0.18267
+  epoch 13 | train_mse 0.06692 | val_mae 0.18058
+  epoch 14 | train_mse 0.06628 | val_mae 0.18035
+  epoch 15 | train_mse 0.06570 | val_mae 0.17972
+  epoch 16 | train_mse 0.06506 | val_mae 0.17956
+  epoch 17 | train_mse 0.06453 | val_mae 0.17905
+  epoch 18 | train_mse 0.06396 | val_mae 0.17915
+  epoch 19 | train_mse 0.06354 | val_mae 0.17753
+  epoch 20 | train_mse 0.06310 | val_mae 0.17891
+  epoch 21 | train_mse 0.06279 | val_mae 0.18009
+  epoch 22 | train_mse 0.06237 | val_mae 0.17939
+  epoch 23 | train_mse 0.06072 | val_mae 0.17552
+  epoch 24 | train_mse 0.06048 | val_mae 0.17577
+  epoch 25 | train_mse 0.06030 | val_mae 0.17608
+  epoch 26 | train_mse 0.06001 | val_mae 0.17677
+  epoch 27 | train_mse 0.05921 | val_mae 0.17574
+  epoch 28 | train_mse 0.05893 | val_mae 0.17556
+  epoch 29 | train_mse 0.05894 | val_mae 0.17586
+  早停于第 29 轮（最佳 val_mae=0.17552）
+  用时 206s，权重已保存: C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs_paddle\checkpoints\transformer.pdparams
+  测试集: MAE=23.526, RMSE=36.653, MAPE=16.42%
+
+--- TCN（Paddle）---
+  参数量: 108,544
+  epoch 01 | train_mse 0.28446 | val_mae 0.27035
+  epoch 02 | train_mse 0.11443 | val_mae 0.23533
+  epoch 03 | train_mse 0.09647 | val_mae 0.22036
+  epoch 04 | train_mse 0.08765 | val_mae 0.21218
+  epoch 05 | train_mse 0.08211 | val_mae 0.20546
+  epoch 06 | train_mse 0.07812 | val_mae 0.20080
+  epoch 07 | train_mse 0.07544 | val_mae 0.19622
+  epoch 08 | train_mse 0.07343 | val_mae 0.19356
+  epoch 09 | train_mse 0.07175 | val_mae 0.19237
+  epoch 10 | train_mse 0.07035 | val_mae 0.19078
+  epoch 11 | train_mse 0.06916 | val_mae 0.18935
+  epoch 12 | train_mse 0.06816 | val_mae 0.18787
+  epoch 13 | train_mse 0.06719 | val_mae 0.18771
+  epoch 14 | train_mse 0.06665 | val_mae 0.18696
+  epoch 15 | train_mse 0.06589 | val_mae 0.18728
+  epoch 16 | train_mse 0.06534 | val_mae 0.18614
+  epoch 17 | train_mse 0.06485 | val_mae 0.18479
+  epoch 18 | train_mse 0.06432 | val_mae 0.18551
+  epoch 19 | train_mse 0.06410 | val_mae 0.18358
+  epoch 20 | train_mse 0.06360 | val_mae 0.18302
+  epoch 21 | train_mse 0.06313 | val_mae 0.18458
+  epoch 22 | train_mse 0.06280 | val_mae 0.18262
+  epoch 23 | train_mse 0.06240 | val_mae 0.18228
+  epoch 24 | train_mse 0.06203 | val_mae 0.18413
+  epoch 25 | train_mse 0.06176 | val_mae 0.18298
+  epoch 26 | train_mse 0.06157 | val_mae 0.18400
+  epoch 27 | train_mse 0.06030 | val_mae 0.18139
+  epoch 28 | train_mse 0.06017 | val_mae 0.18237
+  epoch 29 | train_mse 0.05998 | val_mae 0.18165
+  epoch 30 | train_mse 0.05988 | val_mae 0.18175
+  用时 377s，权重已保存: C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs_paddle\checkpoints\tcn.pdparams
+  测试集: MAE=23.999, RMSE=37.825, MAPE=16.85%
+
+--- Informer（Paddle）---
+  参数量: 188,896
+C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\.venv\Lib\site-packages\paddle\nn\layer\norm.py:885: UserWarning: When 
+training, we now always track global mean and variance.
+  warnings.warn(
+  epoch 01 | train_mse 0.22065 | val_mae 0.22236
+  epoch 02 | train_mse 0.11736 | val_mae 0.21246
+  epoch 03 | train_mse 0.09968 | val_mae 0.20281
+  epoch 04 | train_mse 0.09174 | val_mae 0.20506
+  epoch 05 | train_mse 0.08686 | val_mae 0.19913
+  epoch 06 | train_mse 0.08371 | val_mae 0.19914
+  epoch 07 | train_mse 0.08070 | val_mae 0.19096
+  epoch 08 | train_mse 0.07914 | val_mae 0.19065
+  epoch 09 | train_mse 0.07680 | val_mae 0.19254
+  epoch 10 | train_mse 0.07506 | val_mae 0.18749
+  epoch 11 | train_mse 0.07384 | val_mae 0.18717
+  epoch 12 | train_mse 0.07224 | val_mae 0.18819
+  epoch 13 | train_mse 0.07142 | val_mae 0.18895
+  epoch 14 | train_mse 0.07049 | val_mae 0.18621
+  epoch 15 | train_mse 0.06971 | val_mae 0.19226
+  epoch 16 | train_mse 0.06912 | val_mae 0.18514
+  epoch 17 | train_mse 0.06852 | val_mae 0.18568
+  epoch 18 | train_mse 0.06771 | val_mae 0.18479
+  epoch 19 | train_mse 0.06697 | val_mae 0.18408
+  epoch 20 | train_mse 0.06613 | val_mae 0.18531
+  epoch 21 | train_mse 0.06573 | val_mae 0.18496
+  epoch 22 | train_mse 0.06496 | val_mae 0.18685
+  epoch 23 | train_mse 0.06283 | val_mae 0.18336
+  epoch 24 | train_mse 0.06248 | val_mae 0.18184
+  epoch 25 | train_mse 0.06233 | val_mae 0.18201
+  epoch 26 | train_mse 0.06230 | val_mae 0.18319
+  epoch 27 | train_mse 0.06192 | val_mae 0.18242
+  epoch 28 | train_mse 0.06091 | val_mae 0.17975
+  epoch 29 | train_mse 0.06060 | val_mae 0.18073
+  epoch 30 | train_mse 0.06043 | val_mae 0.18015
+  用时 551s，权重已保存: C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs_paddle\checkpoints\informer.pdparams
+  测试集: MAE=25.485, RMSE=40.267, MAPE=16.09%
+
+[3/3] 生成报告产物 ...
+
+飞桨模型对比（测试集，单位：辆/5 分钟）
+模型                               MAE      RMSE   MAPE(%)
+Naive（最后值）                    28.421    44.013     19.32
+Seasonal Naive（24h前）           47.24    79.604     30.41
+LSTM                           25.31    39.743     17.41
+GRU                           24.274    37.974     16.27
+Transformer                   23.526    36.653     16.42
+TCN                           23.999    37.825     16.85
+Informer                      25.485    40.267     16.09
+
+最佳模型: Transformer
+结果已写入 C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs_paddle\metrics_paddle.json，图表在 C:\Users\qmy\Documents\Trae-CN\temp_20261123_02\ts4_traffic\outputs_paddle\figures
+
+PyTorch vs Paddle 对照（MAE）
+模型                   PyTorch      Paddle          差异
+LSTM                  25.156      25.310      +0.154
+GRU                   24.101      24.274      +0.173
+Transformer           23.068      23.526      +0.458
+TCN                   23.618      23.999      +0.381
+Informer              24.400      25.485      +1.085
